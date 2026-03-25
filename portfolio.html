@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Taller Canva — Álbum Portfolio</title>
+
+<style>
+
+body{
+font-family: Arial, Helvetica, sans-serif;
+margin:0;
+background:#f5f7fa;
+color:#333;
+}
+
+header{
+background:#00a86b;
+color:white;
+text-align:center;
+padding:20px;
+}
+
+nav{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+background:#222;
+}
+
+nav button{
+background:none;
+border:none;
+color:white;
+padding:15px;
+font-size:16px;
+cursor:pointer;
+}
+
+nav button:hover{
+background:#444;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+padding:20px;
+}
+
+.card{
+background:white;
+padding:20px;
+margin:20px 0;
+border-radius:10px;
+box-shadow:0 2px 6px rgba(0,0,0,0.1);
+}
+
+h2{
+color:#00a86b;
+}
+
+.activity{
+background:#eafaf3;
+border-left:5px solid #00a86b;
+padding:15px;
+margin-top:15px;
+}
+
+button.interactivo{
+background:#00a86b;
+color:white;
+border:none;
+padding:10px 15px;
+border-radius:5px;
+cursor:pointer;
+margin-top:10px;
+}
+
+button.interactivo:hover{
+background:#008f59;
+}
+
+.hidden{
+display:none;
+}
+
+footer{
+text-align:center;
+padding:20px;
+font-size:14px;
+color:#777;
+}
+
+</style>
+
+<script>
+
+function mostrar(seccion){
+
+document.querySelectorAll(".seccion").forEach(s=>{
+s.style.display="none"
+})
+
+document.getElementById(seccion).style.display="block"
+
+}
+
+function respuesta(id){
+
+let r=document.getElementById(id)
+
+if(r.style.display==="none"){
+r.style.display="block"
+}else{
+r.style.display="none"
+}
+
+}
+
+</script>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>Taller de Canva</h1>
+<p>Bloque 2 — Álbum de fotos / Portfolio visual</p>
+
+</header>
+
+<nav>
+
+<button onclick="mostrar('intro')">Inicio</button>
+<button onclick="mostrar('clase5')">Clase 5</button>
+<button onclick="mostrar('clase6')">Clase 6</button>
+<button onclick="mostrar('actividad')">Actividad</button>
+
+</nav>
+
+<div class="container">
+
+
+<section id="intro" class="seccion">
+
+<div class="card">
+
+<h2>¿Qué es un portfolio visual?</h2>
+
+<p>Un <strong>portfolio</strong> es una presentación visual de tu trabajo.</p>
+
+<p>Sirve para mostrar:</p>
+
+<ul>
+
+<li>Productos</li>
+<li>Servicios</li>
+<li>Trabajos realizados</li>
+<li>Información del emprendimiento</li>
+
+</ul>
+
+<p>En Canva podemos hacerlo como un <strong>álbum de varias páginas</strong>.</p>
+
+</div>
+
+</section>
+
+
+
+<section id="clase5" class="seccion" style="display:none">
+
+<div class="card">
+
+<h2>CLASE 5 — Crear un álbum con varias páginas</h2>
+
+<p><strong>Objetivo:</strong> aprender a trabajar con documentos de varias páginas y diseñar la estructura del portfolio.</p>
+
+</div>
+
+
+<div class="card">
+
+<h3>Ejemplo de álbum</h3>
+
+<p>Un álbum típico puede tener estas páginas:</p>
+
+<ul>
+
+<li>Portada</li>
+<li>Quiénes somos</li>
+<li>Galería de productos</li>
+<li>Precios</li>
+<li>Contacto</li>
+
+</ul>
+
+<div class="activity">
+
+<p><strong>Actividad:</strong></p>
+
+<p>Pensá cómo sería el álbum de tu emprendimiento.</p>
+
+</div>
+
+</div>
+
+
+
+<div class="card">
+
+<h3>Estructura del álbum</h3>
+
+<p>Usaremos esta estructura básica:</p>
+
+<ul>
+
+<li>Página 1 — Portada</li>
+<li>Página 2 — Quiénes somos</li>
+<li>Página 3 — Galería</li>
+<li>Página 4 — Galería</li>
+<li>Página 5 — Precios o servicios</li>
+<li>Página 6 — Contacto</li>
+
+</ul>
+
+</div>
+
+
+
+<div class="card">
+
+<h3>Crear el documento</h3>
+
+<ol>
+
+<li>Abrir Canva</li>
+<li>Crear diseño</li>
+<li>Elegir:</li>
+
+</ol>
+
+<ul>
+
+<li>Presentación (16:9)</li>
+<li>Documento A4</li>
+
+</ul>
+
+<div class="activity">
+
+<p>Para agregar páginas usar el botón <strong>+</strong>.</p>
+
+</div>
+
+</div>
+
+
+
+<div class="card">
+
+<h3>Diseñar página 1 y 2</h3>
+
+<p><strong>Página 1 — Portada</strong></p>
+
+<ul>
+
+<li>Imagen principal</li>
+<li>Nombre del emprendimiento</li>
+<li>Frase corta</li>
+
+</ul>
+
+<p><strong>Página 2 — Quiénes somos</strong></p>
+
+<ul>
+
+<li>Texto breve</li>
+<li>1 o 2 imágenes</li>
+
+</ul>
+
+</div>
+
+</section>
+
+
+
+<section id="clase6" class="seccion" style="display:none">
+
+<div class="card">
+
+<h2>CLASE 6 — Terminar el álbum</h2>
+
+<p>Ahora vamos a completar todas las páginas.</p>
+
+</div>
+
+
+
+<div class="card">
+
+<h3>Páginas 3 y 4 — Galería</h3>
+
+<p>Mostramos productos o trabajos.</p>
+
+<p>Usaremos la herramienta <strong>Marco (Frame)</strong>.</p>
+
+<div class="activity">
+
+<p>Tip de diseño:</p>
+
+<p>Si todas las fotos tienen el mismo marco, el álbum se ve más profesional.</p>
+
+</div>
+
+</div>
+
+
+
+<div class="card">
+
+<h3>Página 5 — Precios o servicios</h3>
+
+<p>Podemos usar:</p>
+
+<ul>
+
+<li>Lista simple</li>
+<li>Tabla</li>
+<li>Cuadros de texto</li>
+
+</ul>
+
+<div class="activity">
+
+<p>Agregá los precios reales o una lista de servicios.</p>
+
+</div>
+
+</div>
+
+
+
+<div class="card">
+
+<h3>Página 6 — Contacto</h3>
+
+<p>Incluir:</p>
+
+<ul>
+
+<li>Teléfono</li>
+<li>WhatsApp</li>
+<li>Instagram</li>
+<li>Dirección (si aplica)</li>
+
+</ul>
+
+<p>Podemos agregar íconos desde la herramienta <strong>Elementos</strong>.</p>
+
+</div>
+
+
+
+<div class="card">
+
+<h3>Exportar el álbum</h3>
+
+<ul>
+
+<li>Descargar como <strong>PDF estándar</strong></li>
+<li>PDF para impresión (mayor calidad)</li>
+
+</ul>
+
+<div class="activity">
+
+<p>Este PDF se puede compartir por:</p>
+
+<ul>
+
+<li>WhatsApp</li>
+<li>Email</li>
+<li>Google Drive</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<section id="actividad" class="seccion" style="display:none">
+
+<div class="card">
+
+<h2>Actividad final</h2>
+
+<p>Tu álbum debe tener:</p>
+
+<ul>
+
+<li>6 páginas</li>
+<li>Imágenes de productos o trabajos</li>
+<li>Descripción del emprendimiento</li>
+<li>Lista de servicios o precios</li>
+<li>Datos de contacto</li>
+
+</ul>
+
+</div>
+
+
+
+<div class="card">
+
+<h3>Autoevaluación</h3>
+
+<p><strong>¿Qué herramienta sirve para colocar fotos con forma uniforme?</strong></p>
+
+<button class="interactivo" onclick="respuesta('r1')">
+Ver respuesta
+</button>
+
+<p id="r1" class="hidden">
+
+La herramienta <strong>Marco (Frame)</strong>.
+
+</p>
+
+</div>
+
+
+
+<div class="card">
+
+<p><strong>¿En qué formato se exporta el álbum para compartir?</strong></p>
+
+<button class="interactivo" onclick="respuesta('r2')">
+Ver respuesta
+</button>
+
+<p id="r2" class="hidden">
+
+PDF.
+
+</p>
+
+</div>
+
+</section>
+
+</div>
+
+<footer>
+
+Taller de Canva — Álbum Portfolio
+
+</footer>
+
+</body>
+</html>

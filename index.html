@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>CanvaStudio | Taller de Diseño Educativo</title>
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f4f5f7;
+      color: #1e293b;
+      overflow-x: hidden;
+    }
+
+    .app-container {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* TOP BAR estilo Canva */
+    .top-bar {
+      background: #ffffff;
+      border-bottom: 1px solid #e9ecef;
+      padding: 12px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-icon {
+      background: linear-gradient(135deg, #00c4cc, #7b2cbf);
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-icon i {
+      font-size: 22px;
+      color: white;
+    }
+
+    .logo-text h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      background: linear-gradient(120deg, #0f172a, #334155);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .logo-text span {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #5b6e8c;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #2c3e66;
+      font-size: 0.9rem;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-links a:hover {
+      color: #1e6f9f;
+    }
+
+    .btn-crear {
+      background: #1e6f9f;
+      color: white !important;
+      padding: 8px 18px;
+      border-radius: 40px;
+    }
+
+    /* Hero banner */
+    .hero-banner {
+      background: linear-gradient(110deg, #eef2ff 0%, #ffffff 100%);
+      margin: 20px 28px 0 28px;
+      border-radius: 28px;
+      padding: 24px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .hero-text h2 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      background: linear-gradient(145deg, #1e293b, #2d3a4e);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-text p {
+      color: #475569;
+      margin-top: 8px;
+    }
+
+    .hero-badge {
+      background: white;
+      border-radius: 100px;
+      padding: 8px 20px;
+      font-weight: 500;
+      font-size: 0.85rem;
+    }
+
+    /* Main content */
+    .main-content {
+      padding: 28px;
+      flex: 1;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .section-header h3 {
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 28px;
+    }
+
+    /* Tarjetas - SIN cursor pointer en toda la tarjeta */
+    .course-card {
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      border: 1px solid #edf2f7;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+      cursor: default; /* ← Cambiado: ya no es pointer en toda la tarjeta */
+    }
+
+    .course-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.12);
+      border-color: #cbdff2;
+    }
+
+    .card-preview {
+      height: 140px;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-start;
+      padding: 12px;
+    }
+
+    .card-badge {
+      background: rgba(0,0,0,0.65);
+      backdrop-filter: blur(4px);
+      padding: 5px 14px;
+      border-radius: 60px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: white;
+    }
+
+    .card-info {
+      padding: 20px;
+    }
+
+    .card-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-title i {
+      color: #00a3c4;
+      font-size: 1.3rem;
+    }
+
+    .card-subtitle {
+      font-size: 0.85rem;
+      color: #4b5565;
+      margin: 8px 0;
+      line-height: 1.4;
+    }
+
+    .card-meta {
+      display: flex;
+      gap: 16px;
+      font-size: 0.7rem;
+      color: #6c7a91;
+      border-top: 1px solid #eff3f8;
+      padding-top: 12px;
+      margin-top: 8px;
+    }
+
+    /* Botón con cursor pointer */
+    .btn-ver-curso {
+      background: #f0f4f9;
+      border: none;
+      border-radius: 40px;
+      padding: 10px 16px;
+      font-weight: 600;
+      font-size: 0.8rem;
+      width: 100%;
+      margin-top: 14px;
+      cursor: pointer; /* ← Solo el botón tiene cursor pointer */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: #1f6392;
+      transition: 0.2s;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .btn-ver-curso:hover {
+      background: #e6edf5;
+      transform: translateY(-2px);
+    }
+
+    /* Modal con contenido del curso */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      visibility: hidden;
+      opacity: 0;
+      transition: 0.2s ease;
+    }
+
+    .modal-overlay.active {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .modal-container {
+      background: #ffffff;
+      width: 90%;
+      max-width: 750px;
+      max-height: 85vh;
+      border-radius: 32px;
+      overflow-y: auto;
+      transform: scale(0.96);
+      transition: transform 0.2s;
+    }
+
+    .modal-overlay.active .modal-container {
+      transform: scale(1);
+    }
+
+    .modal-header {
+      padding: 20px 28px;
+      background: linear-gradient(135deg, #f8fafc, #ffffff);
+      border-bottom: 1px solid #eef2f8;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      background: white;
+      z-index: 10;
+    }
+
+    .modal-header h4 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .close-modal {
+      background: none;
+      border: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: #7f8c9a;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .close-modal:hover {
+      background: #f0f2f5;
+    }
+
+    .modal-body {
+      padding: 28px;
+    }
+
+    /* Estilos para contenido educativo */
+    .course-content {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .course-section {
+      background: #fafcff;
+      border-radius: 20px;
+      padding: 20px;
+      border: 1px solid #eef2ff;
+    }
+
+    .course-section h5 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .course-section ul, .course-section p {
+      color: #475569;
+      line-height: 1.6;
+      font-size: 0.9rem;
+    }
+
+    .course-section li {
+      margin-left: 20px;
+      margin-bottom: 8px;
+    }
+
+    .resource-buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .btn-recurso {
+      background: #1e6f9f;
+      color: white;
+      border: none;
+      border-radius: 40px;
+      padding: 10px 20px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      transition: 0.2s;
+    }
+
+    .btn-recurso:hover {
+      background: #0f5a82;
+      transform: translateY(-2px);
+    }
+
+    .btn-secundario {
+      background: #f0f4f9;
+      color: #1f6392;
+      border: 1px solid #e2e8f0;
+    }
+
+    .btn-secundario:hover {
+      background: #e6edf5;
+    }
+
+    .footer-note {
+      text-align: center;
+      padding: 24px 28px;
+      border-top: 1px solid #e2edf2;
+      color: #5d6f88;
+      font-size: 0.8rem;
+    }
+
+    @media (max-width: 680px) {
+      .top-bar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .hero-banner {
+        margin: 16px;
+        padding: 20px;
+      }
+      .main-content {
+        padding: 16px;
+      }
+      .modal-body {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="app-container">
+  <div class="top-bar">
+    <div class="logo-area">
+      <div class="logo-icon">
+        <i class="fas fa-palette"></i>
+      </div>
+      <div class="logo-text">
+        <h1>CanvaStudio</h1>
+        <span>Diseño educativo · Taller interactivo</span>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a href="#"><i class="fas fa-home"></i> Inicio</a>
+      <a href="#"><i class="fas fa-layer-group"></i> Plantillas</a>
+      <a href="#"><i class="fas fa-chalkboard-user"></i> Mis clases</a>
+      <a href="#" class="btn-crear"><i class="fas fa-plus-circle"></i> Crear diseño</a>
+    </div>
+  </div>
+
+  <div class="hero-banner">
+    <div class="hero-text">
+      <h2>📘 Taller de Diseño con Canva</h2>
+      <p>15 clases prácticas · Aprende a crear recursos visuales profesionales para tu emprendimiento</p>
+    </div>
+    <div class="hero-badge">
+      <i class="fas fa-graduation-cap"></i> 8 años diseñando para escuelas
+    </div>
+  </div>
+
+  <div class="main-content">
+    <div class="section-header">
+      <div>
+        <h3><i class="fas fa-book-open"></i> Bloques del curso</h3>
+        <p>Clases 1 a 15 · Kit de marca completo</p>
+      </div>
+      <div style="font-size: 0.85rem; background:#eef3fc; padding:6px 14px; border-radius:40px;">
+        <i class="fas fa-check-circle"></i> 7 módulos | Certificado final
+      </div>
+    </div>
+    <div class="cards-grid" id="cardsContainer"></div>
+  </div>
+  <div class="footer-note">
+    <i class="fas fa-chalkboard-user"></i> © Daniel Villarruel, 2026. Curso CANVA interactivo.
+  </div>
+</div>
+
+<!-- Modal con contenido del curso -->
+<div id="courseModal" class="modal-overlay">
+  <div class="modal-container">
+    <div class="modal-header">
+      <h4><i class="fas fa-graduation-cap"></i> <span id="modalTitle">Contenido del curso</span></h4>
+      <button class="close-modal" id="closeModalBtn">&times;</button>
+    </div>
+    <div class="modal-body" id="modalBody">
+      <!-- Contenido dinámico del curso -->
+    </div>
+  </div>
+</div>
+
+<script>
+  // ============================================================
+  // DATOS DEL CURSO - CONTENIDO EDUCATIVO COMPLETO
+  // ============================================================
+  
+  const bloquesCurso = [
+    {
+      id: 1,
+      titulo: "BLOQUE BASE — CLASES 1 Y 2",
+      subtitulo: "Canva desde cero: cuenta, interfaz y herramientas fundamentales",
+      clases: "Clases 1 y 2",
+      duracion: "2 horas",
+      colorFondo: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+      icono: "fas fa-rocket",
+      objetivos: [
+        "Crear y configurar tu cuenta de Canva correctamente",
+        "Explorar la interfaz: panel lateral, lienzo, menú superior",
+        "Conocer las herramientas fundamentales: elementos, texto, fondos",
+        "Aprender a usar plantillas y crear diseños desde cero",
+        "Guardar, descargar y compartir tus primeros diseños"
+      ],
+      materiales: ["Video tutorial interactivo", "Guía PDF de atajos de teclado", "Ejercicio práctico: primer diseño"],
+      proyecto: "Diseñar una tarjeta de presentación personal",
+      urlRecurso: "bloque_base.html"
+    },
+    {
+      id: 2,
+      titulo: "BLOQUE 1 — CLASES 3 Y 4",
+      subtitulo: "FLYER · Diseño básico para redes y comunicación",
+      clases: "Clases 3 y 4",
+      duracion: "2.5 horas",
+      colorFondo: "linear-gradient(135deg, #f093fb 0%, #f5576c 100%)",
+      icono: "fas fa-pager",
+      objetivos: [
+        "Principios de composición visual para flyers",
+        "Selección de tipografías y paletas de colores efectivas",
+        "Diseñar flyers para eventos, promociones y redes sociales",
+        "Uso de elementos gráficos y fondos atractivos",
+        "Exportar en formatos óptimos para impresión y digital"
+      ],
+      materiales: ["Plantillas editables de flyers", "Guía de psicología del color", "Ejercicio: flyer para tu emprendimiento"],
+      proyecto: "Crear un flyer profesional para un evento o producto",
+      urlRecurso: "flyer.html"
+    },
+    {
+      id: 3,
+      titulo: "BLOQUE 2 — CLASES 5 Y 6",
+      subtitulo: "ÁLBUM DE FOTOS · Portfolio visual del emprendimiento",
+      clases: "Clases 5 y 6",
+      duracion: "2 horas",
+      colorFondo: "linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)",
+      icono: "fas fa-images",
+      objetivos: [
+        "Estructurar un álbum de fotos cohesivo",
+        "Usar marcos, cuadrículas y efectos para destacar imágenes",
+        "Crear portafolios visuales atractivos",
+        "Organizar secciones y narrativa visual",
+        "Compartir el álbum como presentación interactiva"
+      ],
+      materiales: ["Kit de marcos y plantillas de álbum", "Guía de edición fotográfica en Canva", "Ejemplo de portfolio profesional"],
+      proyecto: "Álbum de fotos de 10 páginas mostrando tu trabajo",
+      urlRecurso: "portfolio.html"
+    },
+    {
+      id: 4,
+      titulo: "BLOQUE 3 — CLASES 7 Y 8",
+      subtitulo: "ETIQUETAS · Identidad visual del producto",
+      clases: "Clases 7 y 8",
+      duracion: "2 horas",
+      colorFondo: "linear-gradient(135deg, #fa709a 0%, #fee140 100%)",
+      icono: "fas fa-tag",
+      objetivos: [
+        "Diseñar etiquetas coherentes con la identidad de marca",
+        "Técnicas de diseño para packaging y productos",
+        "Uso de formas, vectores y tipografía en etiquetas",
+        "Preparar archivos para impresión en diferentes formatos",
+        "Crear variantes de etiquetas para distintas líneas de producto"
+      ],
+      materiales: ["Mockups de etiquetas 3D", "Guía de impresión y medidas", "Plantillas editables de etiquetas"],
+      proyecto: "Diseñar 3 etiquetas para tu línea de productos",
+      urlRecurso: "etiquetas.html"
+    },
+    {
+      id: 5,
+      titulo: "BLOQUE 4 — CLASES 9, 10 Y 11",
+      subtitulo: "PODCAST · Portada profesional + grabación + publicación",
+      clases: "Clases 9, 10, 11",
+      duracion: "3 horas",
+      colorFondo: "linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)",
+      icono: "fas fa-microphone-alt",
+      objetivos: [
+        "Diseñar portadas de podcast que capten atención",
+        "Crear identidad sonora y visual para tu podcast",
+        "Preparar recursos gráficos para episodios",
+        "Publicar y promocionar tu podcast en plataformas",
+        "Integrar diseño de Canva con herramientas de audio"
+      ],
+      materiales: ["Plantillas de portadas para Spotify/Apple", "Guía de publicación en plataformas", "Checklist de lanzamiento"],
+      proyecto: "Portada profesional y 3 gráficos promocionales para tu podcast",
+      urlRecurso: "podcast.html"
+    },
+    {
+      id: 6,
+      titulo: "BLOQUE 5 — CLASES 12, 13 Y 14",
+      subtitulo: "VIDEO · Reel / video corto para redes sociales",
+      clases: "Clases 12, 13, 14",
+      duracion: "3 horas",
+      colorFondo: "linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%)",
+      icono: "fas fa-video",
+      objetivos: [
+        "Editar videos cortos en el editor de Canva",
+        "Añadir animaciones, transiciones y efectos",
+        "Sincronizar audio y crear contenido viral",
+        "Optimizar videos para Instagram Reels y TikTok",
+        "Usar plantillas animadas y recursos multimedia"
+      ],
+      materiales: ["Plantillas de reels animados", "Guía de tendencias de edición", "Biblioteca de efectos y transiciones"],
+      proyecto: "Crear un reel de 30 segundos promocionando tu marca",
+      urlRecurso: "video.html"
+    },
+    {
+      id: 7,
+      titulo: "CLASE 15 — CIERRE DEL TALLER",
+      subtitulo: "Portafolio digital — Los 5 productos integrados como kit de marca",
+      clases: "Clase 15",
+      duracion: "2 horas",
+      colorFondo: "linear-gradient(135deg, #f6d365 0%, #fda085 100%)",
+      icono: "fas fa-briefcase",
+      objetivos: [
+        "Integrar los 5 productos en un portafolio cohesivo",
+        "Presentar tu identidad visual como kit de marca",
+        "Crear una presentación profesional de tu trabajo",
+        "Preparar tu portafolio para clientes o empleadores",
+        "Recibir feedback y certificación del taller"
+      ],
+      materiales: ["Plantilla de portafolio digital", "Guía de presentación profesional", "Formato de certificado"],
+      proyecto: "Portafolio completo con los 5 productos del curso",
+      urlRecurso: "cierre.html"
+    }
+  ];
+
+  const cardsContainer = document.getElementById('cardsContainer');
+  const modal = document.getElementById('courseModal');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalBody = document.getElementById('modalBody');
+  const closeModalBtn = document.getElementById('closeModalBtn');
+
+  function closeModal() {
+    modal.classList.remove('active');
+  }
+
+  function abrirContenidoCurso(bloque) {
+    modalTitle.innerHTML = `<i class="${bloque.icono}"></i> ${bloque.titulo}`;
+    
+    // Construir HTML del contenido educativo
+    const objetivosHTML = bloque.objetivos.map(obj => `<li><i class="fas fa-check-circle" style="color:#1e6f9f; margin-right:8px;"></i>${obj}</li>`).join('');
+    const materialesHTML = bloque.materiales.map(mat => `<li><i class="fas fa-download" style="color:#1e6f9f; margin-right:8px;"></i>${mat}</li>`).join('');
+    
+    modalBody.innerHTML = `
+      <div class="course-content">
+        <div style="background: ${bloque.colorFondo}; padding: 20px; border-radius: 20px; color: white;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+            <div>
+              <h3 style="font-size: 1.3rem; margin-bottom: 8px;">${bloque.subtitulo}</h3>
+              <p><i class="fas fa-calendar-alt"></i> ${bloque.clases} · ${bloque.duracion} de contenido</p>
+            </div>
+            <div style="background: rgba(255,255,255,0.2); padding: 8px 16px; border-radius: 40px;">
+              <i class="fas fa-star"></i> Módulo ${bloque.id} de 7
+            </div>
+          </div>
+        </div>
+        
+        <div class="course-section">
+          <h5><i class="fas fa-bullseye"></i> Objetivos de aprendizaje</h5>
+          <ul style="list-style: none; padding-left: 0;">${objetivosHTML}</ul>
+        </div>
+        
+        <div class="course-section">
+          <h5><i class="fas fa-box-open"></i> Materiales descargables</h5>
+          <ul style="list-style: none; padding-left: 0;">${materialesHTML}</ul>
+        </div>
+        
+        <div class="course-section">
+          <h5><i class="fas fa-project-diagram"></i> Proyecto práctico</h5>
+          <p><i class="fas fa-paint-brush" style="color:#1e6f9f;"></i> <strong>${bloque.proyecto}</strong></p>
+        </div>
+        
+        <div class="resource-buttons">
+          <button class="btn-recurso" id="accederRecursoBtn">
+            <i class="fas fa-external-link-alt"></i> Acceder al recurso digital
+          </button>
+          <button class="btn-recurso btn-secundario" id="descargarMaterialBtn">
+            <i class="fas fa-download"></i> Descargar guía del módulo
+          </button>
+        </div>
+        
+        <div style="background: #fef9e6; border-radius: 16px; padding: 16px; margin-top: 8px;">
+          <p style="font-size: 0.85rem; color: #b45309;"><i class="fas fa-lightbulb"></i> <strong>Tip del instructor:</strong> Completá el proyecto práctico antes de pasar al siguiente bloque para consolidar lo aprendido.</p>
+        </div>
+      </div>
+    `;
+    
+    modal.classList.add('active');
+    
+    // Eventos de los botones
+    const accederBtn = document.getElementById('accederRecursoBtn');
+    const descargarBtn = document.getElementById('descargarMaterialBtn');
+    
+    if (accederBtn) {
+      accederBtn.addEventListener('click', () => {
+        if (bloque.urlRecurso && !bloque.urlRecurso.includes("TU_ENLACE")) {
+          window.open(bloque.urlRecurso, '_blank');
+        } else {
+          alert("📌 Configura el enlace del recurso en la sección 'bloquesCurso' del código. Busca 'urlRecurso' y reemplázalo por tu URL real.");
+        }
+      });
+    }
+    
+    if (descargarBtn) {
+      descargarBtn.addEventListener('click', () => {
+        alert("📚 En la versión completa, aquí se descargaría la guía PDF del módulo: " + bloque.titulo);
+      });
+    }
+  }
+
+  // Renderizar tarjetas del curso
+  bloquesCurso.forEach(bloque => {
+    const card = document.createElement('div');
+    card.className = 'course-card';
+    
+    const previewDiv = document.createElement('div');
+    previewDiv.className = 'card-preview';
+    previewDiv.style.cssText = `background: ${bloque.colorFondo}; background-size: cover;`;
+    
+    const badgeSpan = document.createElement('span');
+    badgeSpan.className = 'card-badge';
+    badgeSpan.innerHTML = `<i class="fas fa-clock"></i> ${bloque.duracion} · ${bloque.clases}`;
+    previewDiv.appendChild(badgeSpan);
+    
+    const infoDiv = document.createElement('div');
+    infoDiv.className = 'card-info';
+    
+    const titleDiv = document.createElement('div');
+    titleDiv.className = 'card-title';
+    titleDiv.innerHTML = `
+      <span>${bloque.titulo}</span>
+      <i class="${bloque.icono}"></i>
+    `;
+    
+    const subtitleP = document.createElement('p');
+    subtitleP.className = 'card-subtitle';
+    subtitleP.innerText = bloque.subtitulo;
+    
+    const metaDiv = document.createElement('div');
+    metaDiv.className = 'card-meta';
+    metaDiv.innerHTML = `
+      <span><i class="fas fa-tasks"></i> Proyecto incluido</span>
+      <span><i class="fas fa-download"></i> Material descargable</span>
+    `;
+    
+    const btnVer = document.createElement('button');
+    btnVer.className = 'btn-ver-curso';
+    btnVer.innerHTML = '<i class="fas fa-book-open"></i> Ver contenido del módulo <i class="fas fa-arrow-right"></i>';
+    
+    infoDiv.appendChild(titleDiv);
+    infoDiv.appendChild(subtitleP);
+    infoDiv.appendChild(metaDiv);
+    infoDiv.appendChild(btnVer);
+    
+    card.appendChild(previewDiv);
+    card.appendChild(infoDiv);
+    
+    // Solo el botón tiene el evento click, NO la tarjeta completa
+    btnVer.addEventListener('click', (e) => {
+      e.stopPropagation(); // Evita cualquier propagación
+      abrirContenidoCurso(bloque);
+    });
+    
+    cardsContainer.appendChild(card);
+  });
+
+  closeModalBtn.addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+</script>
+</body>
+</html>

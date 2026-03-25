@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Taller Canva — Video para redes</title>
+
+<style>
+
+body{
+font-family: Arial, Helvetica, sans-serif;
+margin:0;
+background:#f5f7fa;
+color:#333;
+}
+
+header{
+background:#ff3b6b;
+color:white;
+text-align:center;
+padding:20px;
+}
+
+nav{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+background:#222;
+}
+
+nav button{
+background:none;
+border:none;
+color:white;
+padding:15px;
+font-size:16px;
+cursor:pointer;
+}
+
+nav button:hover{
+background:#444;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+padding:20px;
+}
+
+.card{
+background:white;
+padding:20px;
+margin:20px 0;
+border-radius:10px;
+box-shadow:0 2px 6px rgba(0,0,0,0.1);
+}
+
+h2{
+color:#ff3b6b;
+}
+
+.activity{
+background:#ffe9ef;
+border-left:5px solid #ff3b6b;
+padding:15px;
+margin-top:15px;
+}
+
+button.interactivo{
+background:#ff3b6b;
+color:white;
+border:none;
+padding:10px 15px;
+border-radius:5px;
+cursor:pointer;
+margin-top:10px;
+}
+
+button.interactivo:hover{
+background:#d92e59;
+}
+
+.hidden{
+display:none;
+}
+
+footer{
+text-align:center;
+padding:20px;
+color:#777;
+}
+
+</style>
+
+<script>
+
+function mostrar(seccion){
+
+document.querySelectorAll(".seccion").forEach(s=>{
+s.style.display="none"
+})
+
+document.getElementById(seccion).style.display="block"
+
+}
+
+function respuesta(id){
+
+let r=document.getElementById(id)
+
+if(r.style.display==="none"){
+r.style.display="block"
+}else{
+r.style.display="none"
+}
+
+}
+
+</script>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>Taller de Canva</h1>
+<p>Bloque 5 — Crear un video para redes sociales</p>
+
+</header>
+
+<nav>
+
+<button onclick="mostrar('inicio')">Inicio</button>
+<button onclick="mostrar('clase12')">Clase 12</button>
+<button onclick="mostrar('clase13')">Clase 13</button>
+<button onclick="mostrar('clase14')">Clase 14</button>
+<button onclick="mostrar('actividad')">Actividad</button>
+
+</nav>
+
+<div class="container">
+
+<section id="inicio" class="seccion">
+
+<div class="card">
+
+<h2>¿Por qué usar video para promocionar un emprendimiento?</h2>
+
+<p>Los videos cortos son uno de los formatos más vistos en redes sociales.</p>
+
+<p>Un video bien hecho puede:</p>
+
+<ul>
+
+<li>Mostrar un producto o servicio</li>
+<li>Explicar cómo trabajás</li>
+<li>Conectar con posibles clientes</li>
+
+</ul>
+
+<p>En este bloque vamos a crear un video corto tipo <strong>Reel</strong>.</p>
+
+</div>
+
+</section>
+
+
+<section id="clase12" class="seccion" style="display:none">
+
+<div class="card">
+
+<h2>CLASE 12 — Planificar y filmar</h2>
+
+<p>Vamos a preparar el material para el video.</p>
+
+</div>
+
+<div class="card">
+
+<h3>¿Qué hace que un reel funcione?</h3>
+
+<ul>
+
+<li>Los primeros 3 segundos llaman la atención</li>
+<li>Texto claro en pantalla</li>
+<li>Imagen estable</li>
+<li>Duración corta</li>
+
+</ul>
+
+</div>
+
+<div class="card">
+
+<h3>Estructura del video</h3>
+
+<p>Un video simple puede tener 5 partes:</p>
+
+<ul>
+
+<li>Gancho visual (producto o resultado)</li>
+<li>Presentación personal</li>
+<li>Mostrar el proceso</li>
+<li>Resultado final</li>
+<li>Llamada a la acción</li>
+
+</ul>
+
+</div>
+
+<div class="card">
+
+<h3>Consejos para filmar con celular</h3>
+
+<ul>
+
+<li>Usar formato vertical</li>
+<li>Grabar con buena luz</li>
+<li>Sujetar el celular con ambas manos</li>
+<li>Hablar claro y despacio</li>
+
+</ul>
+
+<div class="activity">
+
+<p>Filmá cada plano dos veces para tener opciones.</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<section id="clase13" class="seccion" style="display:none">
+
+<div class="card">
+
+<h2>CLASE 13 — Editar el video en Canva</h2>
+
+<p>Vamos a montar el video usando el editor de Canva.</p>
+
+</div>
+
+<div class="card">
+
+<h3>Crear el proyecto</h3>
+
+<p>Pasos:</p>
+
+<ol>
+
+<li>Crear diseño</li>
+<li>Elegir <strong>Video</strong></li>
+<li>Formato Reel (1080x1920)</li>
+
+</ol>
+
+</div>
+
+<div class="card">
+
+<h3>Subir y ordenar clips</h3>
+
+<ul>
+
+<li>Subir videos desde el celular</li>
+<li>Arrastrar clips a la línea de tiempo</li>
+<li>Recortar partes innecesarias</li>
+
+</ul>
+
+</div>
+
+<div class="card">
+
+<h3>Agregar texto animado</h3>
+
+<ul>
+
+<li>Ir a "Texto"</li>
+<li>Elegir estilo animado</li>
+<li>Usar colores de tu marca</li>
+
+</ul>
+
+</div>
+
+<div class="card">
+
+<h3>Agregar música</h3>
+
+<p>Usar la biblioteca de audio de Canva.</p>
+
+<div class="activity">
+
+<p>Si el video tiene voz, bajar el volumen de la música.</p>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>Transiciones</h3>
+
+<p>Tipos comunes:</p>
+
+<ul>
+
+<li>Corte directo</li>
+<li>Fundido</li>
+<li>Deslizamiento</li>
+
+</ul>
+
+</div>
+
+</section>
+
+
+<section id="clase14" class="seccion" style="display:none">
+
+<div class="card">
+
+<h2>CLASE 14 — Exportar y publicar</h2>
+
+</div>
+
+<div class="card">
+
+<h3>Exportar el video</h3>
+
+<ul>
+
+<li>Compartir</li>
+<li>Descargar</li>
+<li>Formato MP4</li>
+<li>Resolución 1080p</li>
+
+</ul>
+
+</div>
+
+<div class="card">
+
+<h3>Publicar en Instagram</h3>
+
+<p>Pasos:</p>
+
+<ol>
+
+<li>Abrir Instagram</li>
+<li>Crear Reel</li>
+<li>Subir el video</li>
+<li>Agregar descripción</li>
+
+</ol>
+
+</div>
+
+<div class="card">
+
+<h3>Descripción del video</h3>
+
+<p>Una buena descripción tiene:</p>
+
+<ul>
+
+<li>Primera línea: gancho</li>
+<li>Descripción breve</li>
+<li>Llamada a la acción</li>
+<li>Hashtags</li>
+
+</ul>
+
+<div class="activity">
+
+<p>Usar máximo 10 hashtags relevantes.</p>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>Alternativa: WhatsApp</h3>
+
+<p>También podés compartir el video en:</p>
+
+<ul>
+
+<li>Estado de WhatsApp</li>
+<li>WhatsApp Business</li>
+
+</ul>
+
+</div>
+
+</section>
+
+
+<section id="actividad" class="seccion" style="display:none">
+
+<div class="card">
+
+<h2>Actividad final</h2>
+
+<p>Tu video debe incluir:</p>
+
+<ul>
+
+<li>Presentación del emprendimiento</li>
+<li>Producto o servicio</li>
+<li>Texto claro</li>
+<li>Música o voz</li>
+
+</ul>
+
+</div>
+
+<div class="card">
+
+<h3>Autoevaluación</h3>
+
+<p><strong>¿Cuál es el formato recomendado para Reels?</strong></p>
+
+<button class="interactivo" onclick="respuesta('r1')">
+Ver respuesta
+</button>
+
+<p id="r1" class="hidden">
+
+1080 x 1920 (vertical).
+
+</p>
+
+</div>
+
+<div class="card">
+
+<p><strong>¿En qué formato se exporta el video?</strong></p>
+
+<button class="interactivo" onclick="respuesta('r2')">
+Ver respuesta
+</button>
+
+<p id="r2" class="hidden">
+
+MP4.
+
+</p>
+
+</div>
+
+</section>
+
+</div>
+
+<footer>
+
+Taller de Canva — Proyecto Video
+
+</footer>
+
+</body>
+</html>

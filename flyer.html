@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Taller Canva — Flyers</title>
+
+<style>
+
+body{
+font-family: Arial, Helvetica, sans-serif;
+margin:0;
+background:#f4f6f8;
+color:#333;
+}
+
+header{
+background:#7b61ff;
+color:white;
+padding:20px;
+text-align:center;
+}
+
+nav{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+background:#222;
+}
+
+nav button{
+background:none;
+border:none;
+color:white;
+padding:15px;
+cursor:pointer;
+font-size:16px;
+}
+
+nav button:hover{
+background:#444;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+padding:20px;
+}
+
+.card{
+background:white;
+padding:20px;
+margin:20px 0;
+border-radius:10px;
+box-shadow:0 2px 6px rgba(0,0,0,0.1);
+}
+
+h2{
+color:#7b61ff;
+}
+
+.activity{
+background:#eef3ff;
+border-left:5px solid #7b61ff;
+padding:15px;
+margin-top:15px;
+}
+
+button.interactivo{
+background:#7b61ff;
+color:white;
+border:none;
+padding:10px 15px;
+border-radius:5px;
+cursor:pointer;
+margin-top:10px;
+}
+
+button.interactivo:hover{
+background:#5d47d6;
+}
+
+.hidden{
+display:none;
+}
+
+footer{
+text-align:center;
+padding:20px;
+color:#777;
+}
+
+</style>
+
+<script>
+
+function mostrar(seccion){
+
+document.querySelectorAll(".seccion").forEach(s=>{
+s.style.display="none"
+})
+
+document.getElementById(seccion).style.display="block"
+
+}
+
+function respuesta(id){
+
+let r=document.getElementById(id)
+
+if(r.style.display==="none"){
+r.style.display="block"
+}else{
+r.style.display="none"
+}
+
+}
+
+</script>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>Taller de Canva</h1>
+<p>Bloque 1 — Diseño de Flyers</p>
+
+</header>
+
+<nav>
+
+<button onclick="mostrar('intro')">Inicio</button>
+<button onclick="mostrar('clase3')">Clase 3</button>
+<button onclick="mostrar('clase4')">Clase 4</button>
+<button onclick="mostrar('actividad')">Actividad</button>
+
+</nav>
+
+<div class="container">
+
+<section id="intro" class="seccion">
+
+<div class="card">
+
+<h2>¿Qué es un flyer?</h2>
+
+<p>Un <strong>flyer</strong> es una pieza visual que sirve para comunicar algo rápidamente.</p>
+
+<p>Se usa mucho para:</p>
+
+<ul>
+
+<li>Promocionar un producto</li>
+<li>Anunciar un servicio</li>
+<li>Invitar a un evento</li>
+<li>Publicar en redes sociales</li>
+
+</ul>
+
+<p>Hoy vamos a aprender a diseñar un flyer que funcione.</p>
+
+</div>
+
+</section>
+
+
+<section id="clase3" class="seccion" style="display:none">
+
+<div class="card">
+
+<h2>CLASE 3 — El flyer que vende</h2>
+
+<p><strong>Objetivo:</strong> aprender los principios básicos de diseño y crear el borrador de un flyer.</p>
+
+</div>
+
+
+<div class="card">
+
+<h3>Análisis de flyers</h3>
+
+<p>Cuando vemos un flyer debemos preguntarnos:</p>
+
+<ul>
+
+<li>¿Qué se vende?</li>
+<li>¿Para quién es?</li>
+<li>¿Me dan ganas de contactar?</li>
+
+</ul>
+
+<div class="activity">
+
+<p><strong>Actividad:</strong></p>
+
+<p>El docente mostrará distintos flyers.</p>
+
+<p>Elegí uno que te parezca bueno y explicá por qué.</p>
+
+</div>
+
+</div>
+
+
+<div class="card">
+
+<h3>Los 4 principios del diseño</h3>
+
+<ul>
+
+<li><strong>Contraste</strong> → el texto debe verse claramente</li>
+<li><strong>Jerarquía</strong> → lo importante debe verse primero</li>
+<li><strong>Espacio en blanco</strong> → no llenar todo</li>
+<li><strong>Mensaje único</strong> → una idea principal</li>
+
+</ul>
+
+</div>
+
+
+<div class="card">
+
+<h3>Actividad de reflexión</h3>
+
+<p>¿Cuál de estos errores es más común?</p>
+
+<button class="interactivo" onclick="respuesta('r1')">
+Ver respuesta
+</button>
+
+<p id="r1" class="hidden">
+
+Poner demasiada información en un solo flyer.
+
+</p>
+
+</div>
+
+
+<div class="card">
+
+<h3>Crear el borrador del flyer</h3>
+
+<ol>
+
+<li>Entrar a Canva</li>
+<li>Buscar plantilla: <strong>Publicación de Instagram</strong></li>
+<li>Elegir una plantilla</li>
+
+</ol>
+
+<div class="activity">
+
+<p><strong>Ahora modificá:</strong></p>
+
+<ul>
+
+<li>Nombre de tu actividad</li>
+<li>Mensaje principal</li>
+<li>Datos de contacto</li>
+<li>Imagen</li>
+<li>Colores</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<section id="clase4" class="seccion" style="display:none">
+
+<div class="card">
+
+<h2>CLASE 4 — Flyer terminado</h2>
+
+<p>Vamos a mejorar el flyer y crear otra versión.</p>
+
+</div>
+
+
+<div class="card">
+
+<h3>Ajustes de calidad</h3>
+
+<p>Errores comunes:</p>
+
+<ul>
+
+<li>Texto demasiado pequeño</li>
+<li>Imagen borrosa</li>
+<li>Demasiada información</li>
+<li>Colores que no contrastan</li>
+
+</ul>
+
+<div class="activity">
+
+<p>Revisá tu flyer y corregí estos puntos.</p>
+
+</div>
+
+</div>
+
+
+<div class="card">
+
+<h3>Crear versión historia</h3>
+
+<p>Las historias de Instagram usan formato vertical.</p>
+
+<p><strong>Tamaño:</strong> 1080 x 1920</p>
+
+<ol>
+
+<li>Crear nuevo diseño en Canva</li>
+<li>Elegir formato historia</li>
+<li>Copiar elementos del flyer original</li>
+
+</ol>
+
+</div>
+
+
+
+<div class="card">
+
+<h3>Texto de acompañamiento (Copy)</h3>
+
+<p>El texto que acompaña la imagen es muy importante.</p>
+
+<div class="activity">
+
+<p>Escribí 3 versiones:</p>
+
+<ul>
+
+<li>Formal</li>
+<li>Informal</li>
+<li>Urgente o promocional</li>
+
+</ul>
+
+</div>
+
+</div>
+
+
+<div class="card">
+
+<h3>Descargar el flyer</h3>
+
+<ul>
+
+<li>Descargar como <strong>PNG</strong></li>
+<li>Compartir en el grupo del curso</li>
+
+</ul>
+
+</div>
+
+</section>
+
+
+<section id="actividad" class="seccion" style="display:none">
+
+<div class="card">
+
+<h2>Actividad final</h2>
+
+<p>Tu flyer debe tener:</p>
+
+<ul>
+
+<li>Mensaje claro</li>
+<li>Imagen</li>
+<li>Colores definidos</li>
+<li>Datos de contacto</li>
+
+</ul>
+
+</div>
+
+
+<div class="card">
+
+<h3>Autoevaluación</h3>
+
+<p><strong>¿Qué principio significa que lo importante se vea primero?</strong></p>
+
+<button class="interactivo" onclick="respuesta('r2')">
+Ver respuesta
+</button>
+
+<p id="r2" class="hidden">
+
+Jerarquía visual.
+
+</p>
+
+</div>
+
+
+<div class="card">
+
+<p><strong>¿Qué formato usan las historias de Instagram?</strong></p>
+
+<button class="interactivo" onclick="respuesta('r3')">
+Ver respuesta
+</button>
+
+<p id="r3" class="hidden">
+
+1080 x 1920 (vertical)
+
+</p>
+
+</div>
+
+</section>
+
+
+</div>
+
+<footer>
+
+Taller de Canva — Diseño de Flyers
+
+</footer>
+
+</body>
+</html>

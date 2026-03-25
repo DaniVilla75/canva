@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Taller Canva — Identidad visual y etiquetas</title>
+
+<style>
+
+body{
+font-family: Arial, Helvetica, sans-serif;
+margin:0;
+background:#f6f7fb;
+color:#333;
+}
+
+header{
+background:#ff7a00;
+color:white;
+text-align:center;
+padding:20px;
+}
+
+nav{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+background:#222;
+}
+
+nav button{
+background:none;
+border:none;
+color:white;
+padding:15px;
+font-size:16px;
+cursor:pointer;
+}
+
+nav button:hover{
+background:#444;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+padding:20px;
+}
+
+.card{
+background:white;
+padding:20px;
+margin:20px 0;
+border-radius:10px;
+box-shadow:0 2px 6px rgba(0,0,0,0.1);
+}
+
+h2{
+color:#ff7a00;
+}
+
+.activity{
+background:#fff3e8;
+border-left:5px solid #ff7a00;
+padding:15px;
+margin-top:15px;
+}
+
+button.interactivo{
+background:#ff7a00;
+color:white;
+border:none;
+padding:10px 15px;
+border-radius:5px;
+cursor:pointer;
+margin-top:10px;
+}
+
+button.interactivo:hover{
+background:#e16600;
+}
+
+.hidden{
+display:none;
+}
+
+footer{
+text-align:center;
+padding:20px;
+color:#777;
+}
+
+</style>
+
+<script>
+
+function mostrar(seccion){
+
+document.querySelectorAll(".seccion").forEach(s=>{
+s.style.display="none"
+})
+
+document.getElementById(seccion).style.display="block"
+
+}
+
+function respuesta(id){
+
+let r=document.getElementById(id)
+
+if(r.style.display==="none"){
+r.style.display="block"
+}else{
+r.style.display="none"
+}
+
+}
+
+</script>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>Taller de Canva</h1>
+<p>Bloque 3 — Identidad visual y etiquetas</p>
+
+</header>
+
+<nav>
+
+<button onclick="mostrar('inicio')">Inicio</button>
+<button onclick="mostrar('clase7')">Clase 7</button>
+<button onclick="mostrar('clase8')">Clase 8</button>
+<button onclick="mostrar('actividad')">Actividad</button>
+
+</nav>
+
+<div class="container">
+
+<section id="inicio" class="seccion">
+
+<div class="card">
+
+<h2>¿Qué es la identidad visual?</h2>
+
+<p>La identidad visual es la forma en que un emprendimiento se ve y se reconoce.</p>
+
+<p>Incluye:</p>
+
+<ul>
+
+<li>Colores de la marca</li>
+<li>Tipo de letra</li>
+<li>Logotipo</li>
+<li>Estilo visual</li>
+
+</ul>
+
+<p>Tener identidad visual hace que un emprendimiento parezca más profesional y confiable.</p>
+
+</div>
+
+</section>
+
+
+
+<section id="clase7" class="seccion" style="display:none">
+
+<div class="card">
+
+<h2>CLASE 7 — Crear la identidad visual</h2>
+
+<p><strong>Objetivo:</strong> definir colores, tipografía y logotipo del emprendimiento.</p>
+
+</div>
+
+
+
+<div class="card">
+
+<h3>Paleta de colores</h3>
+
+<p>Elegiremos entre <strong>2 y 3 colores</strong> para representar la marca.</p>
+
+<p>Algunos ejemplos:</p>
+
+<ul>
+
+<li>Verde → natural / saludable</li>
+<li>Rojo → energía / urgencia</li>
+<li>Azul → confianza / profesional</li>
+
+</ul>
+
+<div class="activity">
+
+<p><strong>Actividad:</strong></p>
+
+<p>Elegí 3 colores para tu marca y anotá sus códigos hexadecimales.</p>
+
+</div>
+
+</div>
+
+
+
+<div class="card">
+
+<h3>Fuente de marca</h3>
+
+<p>Elegiremos dos tipos de letra:</p>
+
+<ul>
+
+<li>Una para títulos</li>
+<li>Una para textos</li>
+
+</ul>
+
+<p><strong>Regla importante:</strong></p>
+
+<p>No usar más de 2 fuentes en un diseño.</p>
+
+</div>
+
+
+
+<div class="card">
+
+<h3>Crear un logotipo simple</h3>
+
+<p>Pasos en Canva:</p>
+
+<ol>
+
+<li>Crear diseño</li>
+<li>Elegir <strong>Logo</strong></li>
+<li>Buscar plantilla</li>
+
+</ol>
+
+<div class="activity">
+
+<p>El logo debe incluir:</p>
+
+<ul>
+
+<li>Nombre del emprendimiento</li>
+<li>Un ícono simple</li>
+<li>Los colores de la marca</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<section id="clase8" class="seccion" style="display:none">
+
+<div class="card">
+
+<h2>CLASE 8 — Diseñar la etiqueta</h2>
+
+<p>Vamos a aplicar la identidad visual en una etiqueta.</p>
+
+</div>
+
+
+
+<div class="card">
+
+<h3>Tipos de etiquetas</h3>
+
+<p>Algunas opciones:</p>
+
+<ul>
+
+<li>Etiqueta de producto</li>
+<li>Tarjeta de presentación</li>
+<li>Etiqueta de precio</li>
+<li>Sticker digital</li>
+
+</ul>
+
+<div class="activity">
+
+<p>Elegí qué tipo de etiqueta necesita tu emprendimiento.</p>
+
+</div>
+
+</div>
+
+
+
+<div class="card">
+
+<h3>Diseñar la etiqueta</h3>
+
+<p>Pasos:</p>
+
+<ol>
+
+<li>Crear diseño → Etiqueta</li>
+<li>Aplicar colores de la marca</li>
+<li>Agregar logotipo</li>
+
+</ol>
+
+<p>La etiqueta debe incluir:</p>
+
+<ul>
+
+<li>Nombre del producto o servicio</li>
+<li>Nombre del emprendimiento</li>
+<li>Contacto (WhatsApp o Instagram)</li>
+
+</ul>
+
+</div>
+
+
+
+<div class="card">
+
+<h3>Agregar código QR</h3>
+
+<p>Podemos generar un QR para el WhatsApp.</p>
+
+<p>Ejemplo de enlace:</p>
+
+<p><strong>wa.me/549XXXXXXXXXX</strong></p>
+
+<div class="activity">
+
+<p>Generar el QR en:</p>
+
+<ul>
+
+<li>qr-code-generator</li>
+<li>qrcode-monkey</li>
+
+</ul>
+
+<p>Luego subir la imagen a Canva.</p>
+
+</div>
+
+</div>
+
+
+
+<div class="card">
+
+<h3>Exportar la etiqueta</h3>
+
+<ul>
+
+<li>PNG → uso digital</li>
+<li>PDF → impresión</li>
+
+</ul>
+
+<p>Para imprimir varias etiquetas se puede usar:</p>
+
+<p><strong>Varias páginas por hoja (A4)</strong></p>
+
+</div>
+
+</section>
+
+
+
+<section id="actividad" class="seccion" style="display:none">
+
+<div class="card">
+
+<h2>Actividad final</h2>
+
+<p>Tu etiqueta debe tener:</p>
+
+<ul>
+
+<li>Logotipo</li>
+<li>Colores de marca</li>
+<li>Nombre del producto</li>
+<li>Contacto</li>
+<li>Código QR</li>
+
+</ul>
+
+</div>
+
+
+
+<div class="card">
+
+<h3>Autoevaluación</h3>
+
+<p><strong>¿Cuántos colores debería tener una paleta de marca?</strong></p>
+
+<button class="interactivo" onclick="respuesta('r1')">
+Ver respuesta
+</button>
+
+<p id="r1" class="hidden">
+
+Entre 2 y 3 colores.
+
+</p>
+
+</div>
+
+
+
+<div class="card">
+
+<p><strong>¿Para qué sirve el código QR en una etiqueta?</strong></p>
+
+<button class="interactivo" onclick="respuesta('r2')">
+Ver respuesta
+</button>
+
+<p id="r2" class="hidden">
+
+Para que las personas accedan rápidamente al WhatsApp, redes o página del emprendimiento.
+
+</p>
+
+</div>
+
+</section>
+
+</div>
+
+<footer>
+
+Taller de Canva — Identidad visual y etiquetas
+
+</footer>
+
+</body>
+</html>

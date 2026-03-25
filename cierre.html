@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Clase 15 — Kit de marca digital</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+background:#eef2f7;
+}
+
+header{
+background:#6a3df0;
+color:white;
+text-align:center;
+padding:20px;
+}
+
+nav{
+background:#222;
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+}
+
+nav button{
+background:none;
+border:none;
+color:white;
+padding:14px;
+cursor:pointer;
+}
+
+nav button:hover{
+background:#444;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+padding:20px;
+}
+
+.card{
+background:white;
+padding:20px;
+margin:20px 0;
+border-radius:10px;
+box-shadow:0 2px 6px rgba(0,0,0,0.1);
+}
+
+h2{
+color:#6a3df0;
+}
+
+.activity{
+background:#efe9ff;
+border-left:5px solid #6a3df0;
+padding:15px;
+margin-top:10px;
+}
+
+.hidden{
+display:none;
+}
+
+button.interactivo{
+background:#6a3df0;
+color:white;
+border:none;
+padding:10px 15px;
+border-radius:5px;
+cursor:pointer;
+margin-top:10px;
+}
+
+</style>
+
+<script>
+
+function mostrar(seccion){
+
+document.querySelectorAll(".seccion").forEach(s=>{
+s.style.display="none"
+})
+
+document.getElementById(seccion).style.display="block"
+
+}
+
+</script>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>Clase 15 — Cierre del Taller</h1>
+<p>Mi kit de marca digital</p>
+
+</header>
+
+<nav>
+
+<button onclick="mostrar('inicio')">Inicio</button>
+<button onclick="mostrar('kit')">Kit de marca</button>
+<button onclick="mostrar('presentacion')">Presentación</button>
+<button onclick="mostrar('reflexion')">Reflexión</button>
+<button onclick="mostrar('recursos')">Recursos</button>
+
+</nav>
+
+<div class="container">
+
+<section id="inicio" class="seccion">
+
+<div class="card">
+
+<h2>Objetivo de la clase</h2>
+
+<p>Organizar todos los trabajos del taller en un <strong>kit de marca digital</strong> y presentarlo al grupo.</p>
+
+<p>El kit incluye los 5 productos creados durante el curso.</p>
+
+</div>
+
+<div class="card">
+
+<h2>Productos del kit de marca</h2>
+
+<ul>
+
+<li>Flyer promocional</li>
+<li>Álbum o portfolio en PDF</li>
+<li>Etiqueta del producto</li>
+<li>Portada del podcast</li>
+<li>Video Reel del emprendimiento</li>
+
+</ul>
+
+</div>
+
+</section>
+
+<section id="kit" class="seccion hidden">
+
+<div class="card">
+
+<h2>1. Armado del kit de marca</h2>
+
+<p>En Canva:</p>
+
+<ol>
+
+<li>Entrar a <strong>Mis diseños</strong></li>
+<li>Crear una carpeta con el nombre de tu emprendimiento</li>
+<li>Guardar dentro todos los trabajos del curso</li>
+
+</ol>
+
+</div>
+
+<div class="card">
+
+<h2>Checklist del portafolio</h2>
+
+<div class="activity">
+
+<input type="checkbox"> Flyer cuadrado<br>
+<input type="checkbox"> Historia del flyer<br>
+<input type="checkbox"> Álbum PDF<br>
+<input type="checkbox"> Etiqueta PNG<br>
+<input type="checkbox"> Etiqueta PDF<br>
+<input type="checkbox"> Portada del podcast<br>
+<input type="checkbox"> Video Reel<br>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>Compartir la carpeta</h2>
+
+<p>En Canva:</p>
+
+<ul>
+
+<li>Presionar <strong>Compartir</strong></li>
+<li>Copiar enlace</li>
+<li>Enviar el link al docente</li>
+
+</ul>
+
+</div>
+
+</section>
+
+<section id="presentacion" class="seccion hidden">
+
+<div class="card">
+
+<h2>Presentación final</h2>
+
+<p>Cada alumno tendrá <strong>3 minutos</strong> para presentar su kit de marca.</p>
+
+</div>
+
+<div class="card">
+
+<h2>Guion de presentación</h2>
+
+<div class="activity">
+
+<p>Podés usar esta estructura:</p>
+
+<p>
+
+Soy __________.<br>
+Mi emprendimiento es __________.<br><br>
+
+Este es mi flyer.<br>
+Este es mi álbum.<br>
+Esta es mi etiqueta.<br>
+Esta es la portada del podcast.<br>
+Este es mi video Reel.<br><br>
+
+Este kit me sirve para __________.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="reflexion" class="seccion hidden">
+
+<div class="card">
+
+<h2>Reflexión del taller</h2>
+
+<p>Responder en grupo:</p>
+
+<ul>
+
+<li>¿Qué fue lo más difícil?</li>
+<li>¿Qué no pensaban que iban a poder hacer?</li>
+<li>¿Qué herramienta de Canva usarán más?</li>
+<li>¿Qué les gustaría aprender después?</li>
+
+</ul>
+
+</div>
+
+</section>
+
+<section id="recursos" class="seccion hidden">
+
+<div class="card">
+
+<h2>Recursos para seguir aprendiendo</h2>
+
+<ul>
+
+<li>Canal oficial de Canva en YouTube</li>
+<li>Grupo Facebook "Canva en Español"</li>
+<li>Canva Design School</li>
+
+</ul>
+
+</div>
+
+<div class="card">
+
+<h2>¡Felicitaciones!</h2>
+
+<p>Terminaste el taller de Canva para emprendimientos.</p>
+
+<p>Ahora tenés tu propio kit de marca digital.</p>
+
+</div>
+
+</section>
+
+</div>
+
+</body>
+
+</html>

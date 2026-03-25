@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Taller Canva — Podcast</title>
+
+<style>
+
+body{
+font-family: Arial, Helvetica, sans-serif;
+margin:0;
+background:#f4f6fb;
+color:#333;
+}
+
+header{
+background:#6a3df0;
+color:white;
+text-align:center;
+padding:20px;
+}
+
+nav{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+background:#222;
+}
+
+nav button{
+background:none;
+border:none;
+color:white;
+padding:15px;
+font-size:16px;
+cursor:pointer;
+}
+
+nav button:hover{
+background:#444;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+padding:20px;
+}
+
+.card{
+background:white;
+padding:20px;
+margin:20px 0;
+border-radius:10px;
+box-shadow:0 2px 6px rgba(0,0,0,0.1);
+}
+
+h2{
+color:#6a3df0;
+}
+
+.activity{
+background:#efe9ff;
+border-left:5px solid #6a3df0;
+padding:15px;
+margin-top:15px;
+}
+
+button.interactivo{
+background:#6a3df0;
+color:white;
+border:none;
+padding:10px 15px;
+border-radius:5px;
+cursor:pointer;
+margin-top:10px;
+}
+
+button.interactivo:hover{
+background:#5330c4;
+}
+
+.hidden{
+display:none;
+}
+
+footer{
+text-align:center;
+padding:20px;
+color:#777;
+}
+
+</style>
+
+<script>
+
+function mostrar(seccion){
+
+document.querySelectorAll(".seccion").forEach(s=>{
+s.style.display="none"
+})
+
+document.getElementById(seccion).style.display="block"
+
+}
+
+function respuesta(id){
+
+let r=document.getElementById(id)
+
+if(r.style.display==="none"){
+r.style.display="block"
+}else{
+r.style.display="none"
+}
+
+}
+
+</script>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>Taller de Canva</h1>
+<p>Bloque 4 — Crear y publicar un podcast</p>
+
+</header>
+
+<nav>
+
+<button onclick="mostrar('inicio')">Inicio</button>
+<button onclick="mostrar('clase9')">Clase 9</button>
+<button onclick="mostrar('clase10')">Clase 10</button>
+<button onclick="mostrar('clase11')">Clase 11</button>
+<button onclick="mostrar('actividad')">Actividad</button>
+
+</nav>
+
+<div class="container">
+
+<section id="inicio" class="seccion">
+
+<div class="card">
+
+<h2>¿Qué es un podcast?</h2>
+
+<p>Un <strong>podcast</strong> es un contenido en formato de audio que se publica en internet.</p>
+
+<p>Se puede escuchar desde plataformas como:</p>
+
+<ul>
+
+<li>Spotify</li>
+<li>Apple Podcasts</li>
+<li>Google Podcasts</li>
+
+</ul>
+
+<p>Los podcasts pueden servir para:</p>
+
+<ul>
+
+<li>Contar la historia de un emprendimiento</li>
+<li>Compartir conocimientos</li>
+<li>Conectar con clientes</li>
+
+</ul>
+
+</div>
+
+</section>
+
+
+<section id="clase9" class="seccion" style="display:none">
+
+<div class="card">
+
+<h2>CLASE 9 — Diseñar la portada del podcast</h2>
+
+<p><strong>Objetivo:</strong> crear una portada profesional que funcione en plataformas de podcast.</p>
+
+</div>
+
+<div class="card">
+
+<h3>Características de una buena portada</h3>
+
+<ul>
+
+<li>Imagen clara y atractiva</li>
+<li>Nombre del podcast legible</li>
+<li>Pocos elementos visuales</li>
+<li>Colores coherentes con la marca</li>
+
+</ul>
+
+<div class="activity">
+
+<p><strong>Actividad:</strong></p>
+
+<p>Buscar ejemplos de portadas de podcasts y analizar cuáles se ven profesionales.</p>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>Crear el diseño</h3>
+
+<p>Pasos en Canva:</p>
+
+<ol>
+
+<li>Crear diseño</li>
+<li>Tamaño personalizado</li>
+<li>3000 x 3000 px</li>
+
+</ol>
+
+<p>La portada debe incluir:</p>
+
+<ul>
+
+<li>Imagen de fondo</li>
+<li>Nombre del podcast</li>
+<li>Frase corta o descripción</li>
+
+</ul>
+
+</div>
+
+<div class="card">
+
+<h3>Prueba de legibilidad</h3>
+
+<p>Reducir el zoom al <strong>25%</strong> para ver si el nombre sigue siendo legible.</p>
+
+</div>
+
+</section>
+
+
+<section id="clase10" class="seccion" style="display:none">
+
+<div class="card">
+
+<h2>CLASE 10 — Grabar el episodio</h2>
+
+<p>Vamos a grabar el primer episodio del podcast.</p>
+
+</div>
+
+<div class="card">
+
+<h3>Estructura del episodio</h3>
+
+<ul>
+
+<li>Intro (30 segundos)</li>
+<li>Contenido principal (3 a 4 minutos)</li>
+<li>Cierre (30 segundos)</li>
+
+</ul>
+
+<div class="activity">
+
+<p>Escribí el guión de tu primer episodio.</p>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>Consejos de grabación</h3>
+
+<ul>
+
+<li>Micrófono a 15-20 cm de la boca</li>
+<li>Ambiente silencioso</li>
+<li>Hablar claro y pausado</li>
+
+</ul>
+
+</div>
+
+<div class="card">
+
+<h3>Edición básica</h3>
+
+<p>En Audacity o app de audio:</p>
+
+<ul>
+
+<li>Eliminar silencios largos</li>
+<li>Subir volumen</li>
+<li>Exportar como MP3</li>
+
+</ul>
+
+</div>
+
+</section>
+
+
+<section id="clase11" class="seccion" style="display:none">
+
+<div class="card">
+
+<h2>CLASE 11 — Publicar el podcast</h2>
+
+<p>Publicaremos el episodio en línea.</p>
+
+</div>
+
+<div class="card">
+
+<h3>Crear el podcast</h3>
+
+<p>Entrar a:</p>
+
+<p><strong>Spotify for Podcasters</strong></p>
+
+<ul>
+
+<li>Crear cuenta</li>
+<li>Agregar nombre</li>
+<li>Agregar descripción</li>
+<li>Subir portada</li>
+
+</ul>
+
+</div>
+
+<div class="card">
+
+<h3>Subir el episodio</h3>
+
+<ul>
+
+<li>Subir archivo MP3</li>
+<li>Escribir título</li>
+<li>Agregar descripción</li>
+
+</ul>
+
+<p>Luego publicar.</p>
+
+</div>
+
+<div class="card">
+
+<h3>Difusión en redes</h3>
+
+<p>En Canva diseñar:</p>
+
+<ul>
+
+<li>Post cuadrado para Instagram</li>
+<li>Historia vertical</li>
+
+</ul>
+
+<div class="activity">
+
+<p>Usar la portada del podcast y agregar el texto:</p>
+
+<p><strong>"YA SALIÓ EL EPISODIO 1"</strong></p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<section id="actividad" class="seccion" style="display:none">
+
+<div class="card">
+
+<h2>Actividad final</h2>
+
+<p>Tu proyecto debe incluir:</p>
+
+<ul>
+
+<li>Portada del podcast</li>
+<li>Episodio grabado</li>
+<li>Podcast publicado</li>
+<li>Post de difusión</li>
+
+</ul>
+
+</div>
+
+<div class="card">
+
+<h3>Autoevaluación</h3>
+
+<p><strong>¿Cuál es el tamaño recomendado de portada para podcast?</strong></p>
+
+<button class="interactivo" onclick="respuesta('r1')">
+Ver respuesta
+</button>
+
+<p id="r1" class="hidden">
+
+3000 x 3000 píxeles.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<p><strong>¿En qué formato se exporta el audio?</strong></p>
+
+<button class="interactivo" onclick="respuesta('r2')">
+Ver respuesta
+</button>
+
+<p id="r2" class="hidden">
+
+MP3.
+
+</p>
+
+</div>
+
+</section>
+
+</div>
+
+<footer>
+
+Taller de Canva — Proyecto Podcast
+
+</footer>
+
+</body>
+</html>

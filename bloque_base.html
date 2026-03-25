@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Taller de Diseño con Canva</title>
+
+<style>
+
+body{
+font-family: Arial, Helvetica, sans-serif;
+margin:0;
+background:#f4f6f8;
+color:#333;
+}
+
+header{
+background:#00c4cc;
+color:white;
+padding:20px;
+text-align:center;
+}
+
+nav{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+background:#222;
+}
+
+nav button{
+background:none;
+border:none;
+color:white;
+padding:15px;
+cursor:pointer;
+font-size:16px;
+}
+
+nav button:hover{
+background:#444;
+}
+
+.container{
+padding:20px;
+max-width:900px;
+margin:auto;
+}
+
+.card{
+background:white;
+padding:20px;
+margin:20px 0;
+border-radius:10px;
+box-shadow:0 2px 6px rgba(0,0,0,0.1);
+}
+
+h2{
+color:#00a0a6;
+}
+
+.activity{
+background:#eef7ff;
+padding:15px;
+border-left:5px solid #00a0a6;
+margin-top:15px;
+}
+
+button.interactivo{
+background:#00c4cc;
+color:white;
+border:none;
+padding:10px 15px;
+margin-top:10px;
+border-radius:5px;
+cursor:pointer;
+}
+
+button.interactivo:hover{
+background:#009aa0;
+}
+
+.hidden{
+display:none;
+}
+
+footer{
+text-align:center;
+padding:20px;
+font-size:14px;
+color:#666;
+}
+
+</style>
+
+<script>
+
+function mostrar(seccion){
+document.querySelectorAll(".seccion").forEach(s=>{
+s.style.display="none"
+})
+
+document.getElementById(seccion).style.display="block"
+}
+
+function mostrarRespuesta(id){
+let r=document.getElementById(id)
+
+if(r.style.display==="none"){
+r.style.display="block"
+}else{
+r.style.display="none"
+}
+}
+
+</script>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>Taller de Diseño con Canva</h1>
+<p>Curso práctico para aprender diseño digital desde cero</p>
+
+</header>
+
+<nav>
+
+<button onclick="mostrar('inicio')">Inicio</button>
+<button onclick="mostrar('clase1')">Clase 1</button>
+<button onclick="mostrar('clase2')">Clase 2</button>
+<button onclick="mostrar('actividad')">Actividad Final</button>
+
+</nav>
+
+<div class="container">
+
+<section id="inicio" class="seccion">
+
+<div class="card">
+
+<h2>Bienvenidos al taller</h2>
+
+<p>En este curso vas a aprender a usar <strong>Canva</strong> para crear diseños visuales para redes sociales, emprendimientos o proyectos personales.</p>
+
+<p>No necesitas saber diseño ni informática avanzada.</p>
+
+<ul>
+<li>Usaremos herramientas gratuitas</li>
+<li>Trabajaremos desde celular o computadora</li>
+<li>Aprenderemos haciendo</li>
+</ul>
+
+</div>
+
+</section>
+
+
+<section id="clase1" class="seccion" style="display:none">
+
+<div class="card">
+
+<h2>CLASE 1 — Bienvenida a Canva</h2>
+
+<p><strong>Objetivo:</strong> crear una cuenta y realizar el primer diseño explorando la herramienta.</p>
+
+</div>
+
+
+<div class="card">
+
+<h3>Paso 1 — Diagnóstico</h3>
+
+<p>Respondé mentalmente estas preguntas:</p>
+
+<ul>
+
+<li>¿Alguna vez usaste Canva?</li>
+<li>¿Tenés un emprendimiento?</li>
+<li>¿Qué te gustaría comunicar visualmente?</li>
+
+</ul>
+
+<div class="activity">
+
+<p><strong>Actividad:</strong></p>
+
+<p>Anotá en tu cuaderno qué te gustaría diseñar durante este curso.</p>
+
+</div>
+
+</div>
+
+
+<div class="card">
+
+<h3>Paso 2 — Crear cuenta</h3>
+
+<ol>
+
+<li>Entrar a <strong>www.canva.com</strong></li>
+<li>Crear cuenta con Gmail o correo electrónico</li>
+<li>Elegir cuenta gratuita</li>
+
+</ol>
+
+<div class="activity">
+
+<p>Si no tenés correo electrónico, el docente te ayudará a crear uno.</p>
+
+</div>
+
+</div>
+
+
+<div class="card">
+
+<h3>Paso 3 — Conocer la interfaz</h3>
+
+<p>Exploraremos estas partes:</p>
+
+<ul>
+
+<li>Inicio</li>
+<li>Plantillas</li>
+<li>Mis diseños</li>
+<li>Elementos</li>
+<li>Texto</li>
+<li>Subir archivos</li>
+
+</ul>
+
+</div>
+
+
+<div class="card">
+
+<h3>Paso 4 — Exploración libre</h3>
+
+<div class="activity">
+
+<p><strong>Consigna:</strong></p>
+
+<p>Buscá una plantilla que te guste.</p>
+
+<p>Cambiá:</p>
+
+<ul>
+
+<li>El texto</li>
+<li>Una imagen</li>
+
+</ul>
+
+<p>Usá algo relacionado con tu actividad o interés.</p>
+
+</div>
+
+</div>
+
+
+<div class="card">
+
+<h3>Cierre de la clase</h3>
+
+<p>Mostrá tu diseño a un compañero.</p>
+
+<p>Comentá:</p>
+
+<ul>
+
+<li>qué cambiaste</li>
+<li>qué descubriste</li>
+
+</ul>
+
+</div>
+
+</section>
+
+
+
+<section id="clase2" class="seccion" style="display:none">
+
+<div class="card">
+
+<h2>CLASE 2 — Las 5 herramientas más usadas</h2>
+
+<p>En esta clase aprenderemos las herramientas básicas de Canva.</p>
+
+</div>
+
+
+<div class="card">
+
+<h3>1 — Texto</h3>
+
+<ul>
+
+<li>Agregar texto</li>
+<li>Cambiar fuente</li>
+<li>Cambiar tamaño</li>
+<li>Cambiar color</li>
+
+</ul>
+
+<div class="activity">
+
+<p><strong>Consejo de diseño:</strong></p>
+
+<p>Usar máximo <strong>2 fuentes</strong> por diseño.</p>
+
+</div>
+
+</div>
+
+
+
+<div class="card">
+
+<h3>2 — Elementos</h3>
+
+<p>Podemos agregar:</p>
+
+<ul>
+
+<li>iconos</li>
+<li>formas</li>
+<li>líneas</li>
+<li>ilustraciones</li>
+
+</ul>
+
+<div class="activity">
+
+<p>Buscá elementos relacionados con tu actividad.</p>
+
+</div>
+
+</div>
+
+
+<div class="card">
+
+<h3>3 — Fondo y color</h3>
+
+<ul>
+
+<li>Cambiar color de fondo</li>
+<li>Usar texturas</li>
+<li>Elegir colores de marca</li>
+
+</ul>
+
+<div class="activity">
+
+<p>Elegí <strong>2 o 3 colores</strong> que representen tu proyecto.</p>
+
+</div>
+
+</div>
+
+
+
+<div class="card">
+
+<h3>4 — Subir imágenes</h3>
+
+<ul>
+
+<li>Subir foto desde el celular</li>
+<li>Recortar imagen</li>
+<li>Ajustar tamaño</li>
+
+</ul>
+
+</div>
+
+
+
+<div class="card">
+
+<h3>5 — Descargar el diseño</h3>
+
+<ul>
+
+<li>PNG → redes sociales</li>
+<li>PDF → imprimir</li>
+
+</ul>
+
+</div>
+
+</section>
+
+
+<section id="actividad" class="seccion" style="display:none">
+
+<div class="card">
+
+<h2>Actividad final</h2>
+
+<p>Creá un diseño que incluya:</p>
+
+<ul>
+
+<li>Texto</li>
+<li>Elementos</li>
+<li>Color de fondo</li>
+<li>Una imagen</li>
+
+</ul>
+
+</div>
+
+
+<div class="card">
+
+<h3>Autoevaluación</h3>
+
+<p>Respondé:</p>
+
+<p><strong>¿Qué herramienta sirve para agregar iconos?</strong></p>
+
+<button class="interactivo" onclick="mostrarRespuesta('r1')">
+Ver respuesta
+</button>
+
+<p id="r1" class="hidden">
+
+La herramienta <strong>Elementos</strong>
+
+</p>
+
+</div>
+
+
+<div class="card">
+
+<p><strong>¿En qué formato se descarga para redes sociales?</strong></p>
+
+<button class="interactivo" onclick="mostrarRespuesta('r2')">
+Ver respuesta
+</button>
+
+<p id="r2" class="hidden">
+
+PNG
+
+</p>
+
+</div>
+
+</section>
+
+</div>
+
+<footer>
+
+Material didáctico — Taller de Canva
+
+</footer>
+
+</body>
+</html>
